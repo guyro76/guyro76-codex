@@ -73,7 +73,7 @@ export default function Privacy() {
         <h3>🗑️ מחיקת כל המידע</h3>
         <p className="dim">מוחק את כל הפרופילים, המילים, התוצאות וההגדרות מהמכשיר. בלתי הפיך.</p>
         {!confirm ? (
-          <button onClick={() => setConfirm(true)}>מחיקת הכול...</button>
+          <button onClick={() => setConfirm(true)}>מחיקת הכול…</button>
         ) : (
           <div className="row">
             <button className="btn-coral" onClick={() => void wipeAll()}>

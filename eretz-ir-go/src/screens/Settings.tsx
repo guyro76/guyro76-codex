@@ -16,7 +16,7 @@ export default function Settings() {
   const [sound, setSound] = useState(true);
   const [miniGames, setMiniGames] = useState(true);
   const [aloud, setAloud] = useState(readAloudOn());
-  const [storageUse, setStorageUse] = useState<string>('...');
+  const [storageUse, setStorageUse] = useState<string>('…');
   const [packVersion, setPackVersion] = useState<string | null>(null);
   const [packCount, setPackCount] = useState(0);
   const [packAuto, setPackAuto] = useState(true);

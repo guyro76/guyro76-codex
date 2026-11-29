@@ -252,7 +252,7 @@ export default function CategoryCard({ category, draft, profileId, gender, lette
             type="text"
             dir="rtl"
             value={text}
-            placeholder={`${category.name} באות ${letter}...`}
+            placeholder={`${category.name} באות ${letter}…`}
             aria-label={category.name}
             onChange={(ev) => setAnswer(category.id, ev.target.value)}
             onFocus={() => filtered.length > 0 && setOpen(true)}

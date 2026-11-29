@@ -22,7 +22,7 @@ export default function PassDevice() {
         🔄
       </div>
       <h1>עכשיו התור של {next.profile.name}!</h1>
-      <p className="dim">מעבירים את המכשיר... בלי להציץ בתשובות! 🙈</p>
+      <p className="dim">מעבירים את המכשיר… בלי להציץ בתשובות! 🙈</p>
       <div className="avatar-big" style={{ margin: '16px auto', borderColor: next.profile.color }}>
         <Avatar avatar={next.profile.avatar} photo={next.profile.photo} name={next.profile.name} size={72} />
       </div>

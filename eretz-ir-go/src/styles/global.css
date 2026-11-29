@@ -1,5 +1,7 @@
 /* ====== ארץ-עיר GO! — מערכת עיצוב ====== */
 :root {
+  /* כל ששת הערכות כהות: פס הגלילה וטפסי המערכת יוצגו בהתאם */
+  color-scheme: dark;
   --bg-deep: #1b1035;
   --bg-mid: #2b1b5a;
   --bg-card: rgba(255, 255, 255, 0.08);
@@ -528,7 +530,8 @@ input::placeholder { color: var(--text-dim); }
   background: var(--bg-card);
   cursor: pointer;
   min-height: 44px;
-  transition: all 0.15s ease;
+  /* מפורט ולא all: רק מה שהצ'יפ באמת משנה */
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 .chip.on { border-color: var(--turquoise); background: rgba(51, 214, 195, 0.18); font-weight: 700; }
 
@@ -869,7 +872,7 @@ p, li { text-wrap: pretty; }
 .autocomplete .item { min-width: 0; overflow-wrap: anywhere; }
 
 /* גלילה בתוך חלונית לא ממשיכה לדף שמאחוריה */
-.modal-backdrop, .autocomplete { overscroll-behavior: contain; }
+.modal-backdrop, .modal, .autocomplete { overscroll-behavior: contain; }
 
 /* הזזת מיקוד לכותרת לא מסתירה אותה מתחת לסרגל */
 h1, h2, h3 { scroll-margin-top: 80px; }
