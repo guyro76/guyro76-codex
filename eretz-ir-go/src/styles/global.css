@@ -1850,3 +1850,39 @@ body::after {
 }
 .whats-new li:last-child { border-bottom: none; }
 .whats-new li > span:first-child { font-size: 1.3rem; flex: 0 0 auto; }
+
+/* ===== עיצוב לפי עקרונות אפל =====
+   * חלון נפתח כחומר שמגיע, לא כקפיץ: קנה מידה קטן, טשטוש שנחד ושקיפות.
+     בלי עודף (overshoot) — החלון לא נזרק, הוא רק מופיע, ולכן הקפיץ הקודם
+     של `pop` לא מתאים לו. מי שביקש פחות תנועה מקבל רק דהייה.
+   * כותרות: מרווח אותיות מעט הדוק וריווח שורות צפוף, כמו שטיפוגרפיה
+     גדולה דורשת; הגוף נשאר בלי שינוי. */
+@keyframes materialize {
+  from { opacity: 0; transform: scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes materialize-reduced {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal { animation: materialize 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .modal { animation: materialize-reduced 0.2s ease-out; }
+}
+.reduced-motion .modal { animation: materialize-reduced 0.2s ease-out; }
+
+h1 { letter-spacing: -0.01em; line-height: 1.15; }
+h2 { letter-spacing: -0.005em; }
+
+/* מי שביקש פחות שקיפות מקבל משטחים מלאים, בלי טשטוש — והטקסט נשאר
+   על אותו רקע שהערכות נבדקות מולו */
+@media (prefers-reduced-transparency: reduce) {
+  .modal-backdrop { background: rgba(10, 5, 25, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card, .chip, button { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card { background: var(--bg-mid); }
+}
+
+/* ניגודיות מוגברת: מסגרת ברורה סביב משטחים */
+@media (prefers-contrast: more) {
+  .card, .modal, .chip { border-color: rgba(255, 255, 255, 0.75); }
+}
