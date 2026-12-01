@@ -91,16 +91,12 @@ export default function Login() {
           <button className={providers.google ? '' : 'btn-primary'} disabled={busy} onClick={() => go('email-in')}>
             ✉️ להיכנס עם מייל
           </button>
+          {/* קוד הזמנה הוא דרך כניסה לכל דבר, ולכן הוא ברשימה עצמה ולא מתחת לקו */}
+          <button disabled={busy} onClick={() => go('code')}>
+            🎟️ כניסה עם קוד הזמנה
+          </button>
           <button className="btn-ghost btn-small" disabled={busy} onClick={() => go('email-up')}>
             עוד אין לכם חשבון? להרשמה
-          </button>
-
-          <div className="invite-divider" role="separator">
-            <span>או</span>
-          </div>
-
-          <button className="btn-small" disabled={busy} onClick={() => go('code')}>
-            🎟️ יש לי קוד הזמנה
           </button>
         </div>
       ) : mode === 'code' ? (
@@ -243,6 +239,9 @@ export default function Login() {
 
           <button className="btn-ghost btn-small" onClick={() => go(mode === 'email-up' ? 'email-in' : 'email-up')}>
             {mode === 'email-up' ? 'כבר יש לי חשבון' : 'אין לי חשבון — להרשמה'}
+          </button>
+          <button className="btn-ghost btn-small" onClick={() => go('code')}>
+            🎟️ יש לי קוד הזמנה
           </button>
           <button className="btn-ghost btn-small" onClick={() => go('choose')}>
             ← לדרכי הכניסה האחרות
