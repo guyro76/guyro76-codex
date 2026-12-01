@@ -3,9 +3,10 @@ type Kind='privacy'|'terms'|'accessibility'|'cookies';
 type Section={heading:string;body:ReactNode};
 const pages:Record<Kind,{title:string;intro:string;sections:Section[]}>={
  privacy:{
-  title:'Privacy notice',intro:'Last updated 29 October 2026. Pre-launch draft: the operator identity and verified contact details must be completed before public release.',
+  title:'Privacy notice',intro:'Last updated 1 December 2026. Pre-launch draft: the operator identity and verified contact details must be completed before public release.',
   sections:[
    {heading:'Why and what we collect',body:'You can play locally without registering. Connected accounts use email, an account identifier, player name and selected style. Connected matches store the moves, results, earned virtual items and current progress. We record the time and version of terms accepted.'},
+   {heading:'Daily challenge leaderboard',body:'If you choose to submit a daily challenge result, the server receives a random device identifier (not your name or email), the nickname you typed, the day and language, the number of correct answers and the time taken. The nickname and score are shown to other players on that day\'s leaderboard, so do not use your full name or identifying details. Submitting is optional. Personal statistics (strongest and weakest topics, best streak) stay on your device and are not sent.'},
    {heading:'Is information optional?',body:'Yes: creating an online account is optional. If you decline account information, online multiplayer, online progress and connected rewards cannot operate, but local play remains available.'},
    {heading:'Suppliers and international data processing',body:'Supabase hosts authentication and private game records. Vercel hosts the website. Their operational security logs may contain device and access information. The full supplier, location, transfer and retention analysis remains a pre-launch action.'},
    {heading:'Your rights and how to contact us',body:'Account holders can export game records and submit a data-deletion request through My data. Requests must be reviewed and completed according to applicable laws. The legal operator name and contact email are not yet published: this is an outstanding public-launch requirement.'},
@@ -14,7 +15,7 @@ const pages:Record<Kind,{title:string;intro:string;sections:Section[]}>={
   ]
  },
  terms:{
-  title:'Terms of use',intro:'Last updated 29 October 2026. This is a pre-launch draft and is not yet a final legal agreement.',
+  title:'Terms of use',intro:'Last updated 1 December 2026. This is a pre-launch draft and is not yet a final legal agreement.',
   sections:[
    {heading:'Game rules',body:'Draw a line between adjacent dots. Answer a trivia question correctly to claim the line. Completing squares awards points. Optional virtual rewards, collectible cards and between-stage mini-games are part of the experience.'},
    {heading:'Accounts and age',body:'Connected accounts require an adult 18+ confirmation and explicit acceptance of the current terms. Local play is available without creating an account. Accounts for children are not yet supported.'},
@@ -33,7 +34,7 @@ const pages:Record<Kind,{title:string;intro:string;sections:Section[]}>={
   ]
  },
  cookies:{
-  title:'Cookies and device storage',intro:'Last updated 29 October 2026.',
+  title:'Cookies and device storage',intro:'Last updated 1 December 2026.',
   sections:[
    {heading:'Local game storage',body:'The browser may store the local board, used question identifiers, player nickname, selected language, colour preferences, earned local collectibles, mute/volume settings and whether the tutorial has been shown.'},
    {heading:'Connected authentication',body:'Supabase Auth may store technically necessary session tokens in the browser. Supabase and Vercel may process service and security log entries.'},
