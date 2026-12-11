@@ -43,8 +43,18 @@ interface AuthState {
   clearError: () => void;
 }
 
-/** מיפוי שגיאות Supabase לעברית — ילד או הורה לא צריך לקרוא אנגלית טכנית */
-function humanError(message: string): string {
+/**
+ * מיפוי שגיאות Supabase לעברית — ילד או הורה לא צריך לקרוא אנגלית טכנית.
+ *
+ * `online` מבחין בין שני מצבים ש-`failed to fetch` מערבב: אין אינטרנט
+ * במכשיר, או שיש אינטרנט והשרת לא עונה. כשפרויקט Supabase מושהה
+ * (תוכנית חינמית אחרי כשבוע בלי פעילות) כל כניסה נכשלת בדיוק כך, וההודעה
+ * "אין חיבור לרשת" שלחה הורה לבדוק את הנתב במקום להבין שהתקלה בצד שלנו.
+ */
+export function humanError(
+  message: string,
+  online: boolean = typeof navigator === 'undefined' ? true : navigator.onLine
+): string {
   const m = message.toLowerCase();
   if (m.includes('invalid login credentials')) return 'המייל או הסיסמה אינם נכונים';
   if (m.includes('user already registered')) return 'המייל הזה כבר רשום — אפשר פשוט להתחבר';
@@ -52,7 +62,11 @@ function humanError(message: string): string {
   if (m.includes('unable to validate email')) return 'כתובת המייל אינה תקינה';
   if (m.includes('email not confirmed')) return 'צריך לאשר את המייל לפני הכניסה';
   if (m.includes('provider is not enabled')) return 'שיטת ההתחברות הזו עדיין לא הופעלה';
-  if (m.includes('failed to fetch') || m.includes('network')) return 'אין חיבור לרשת כרגע';
+  if (m.includes('failed to fetch') || m.includes('network') || m.includes('timeout')) {
+    return online
+      ? 'השרת לא מגיב כרגע. אפשר לנסות שוב בעוד כמה דקות'
+      : 'אין חיבור לרשת כרגע — כדאי לבדוק את האינטרנט ולנסות שוב';
+  }
   return 'משהו השתבש בהתחברות — ננסה שוב?';
 }
 
